@@ -1,0 +1,31 @@
+$kind: http-request
+name: http://localhost:8080/api/students/3
+description: ""
+url: http://localhost:8080/api/students/3
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"studentCode\": \"ST003\",\r
+
+    \  \"fullName\": \"Kiran D\",\r
+
+    \  \"email\": \"kiran@mail.com\",\r
+
+    \  \"phone\": \"9000000003\",\r
+
+    \  \"qualification\": \"M.Tech\",\r
+
+    \  \"registrationDate\": \"2026-11-29\",\r
+
+    \  \"status\": \"Active\"\r
+
+    }"
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 1000
