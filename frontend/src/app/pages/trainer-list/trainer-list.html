@@ -1,0 +1,45 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Trainers</h2>
+  <a class="btn btn-primary" routerLink="/trainers/new">Add trainer</a>
+</div>
+
+<div class="input-group mb-3">
+  <input class="form-control" placeholder="Search by name" [(ngModel)]="query" (keyup.enter)="load()">
+  <button class="btn btn-outline-secondary" (click)="load()">Search</button>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+@if (loading()) {
+  <p>Loading...</p>
+}
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr><th>Code</th><th>Name</th><th>Email</th><th>Phone</th><th>Expertise</th><th>Status</th><th></th></tr>
+  </thead>
+  <tbody>
+    @for (t of trainers(); track t.trainerId) {
+      <tr>
+        <td>{{ t.trainerCode }}</td>
+        <td>{{ t.fullName }}</td>
+        <td>{{ t.email }}</td>
+        <td>{{ t.phone }}</td>
+        <td>{{ t.expertise }}</td>
+        <td>
+          <span class="badge" [class.bg-success]="t.active" [class.bg-secondary]="!t.active">
+            {{ t.active ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/trainers', t.trainerId]">Details</a>
+          <a class="btn btn-sm btn-outline-secondary me-1" [routerLink]="['/trainers', t.trainerId, 'edit']">Edit</a>
+          <button class="btn btn-sm btn-outline-danger" (click)="remove(t)">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="7" class="text-center text-muted">No trainers found</td></tr>
+    }
+  </tbody>
+</table>

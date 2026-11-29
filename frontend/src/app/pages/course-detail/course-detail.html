@@ -1,0 +1,24 @@
+<h2>Course details</h2>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (course(); as c) {
+  <dl class="row col-md-8">
+    <dt class="col-sm-3">Code</dt><dd class="col-sm-9">{{ c.courseCode }}</dd>
+    <dt class="col-sm-3">Title</dt><dd class="col-sm-9">{{ c.title }}</dd>
+    <dt class="col-sm-3">Category</dt><dd class="col-sm-9">{{ c.category }}</dd>
+    <dt class="col-sm-3">Duration</dt><dd class="col-sm-9">{{ c.durationHours }} hours</dd>
+    <dt class="col-sm-3">Fee</dt><dd class="col-sm-9">{{ c.fee }}</dd>
+    <dt class="col-sm-3">Description</dt><dd class="col-sm-9">{{ c.description }}</dd>
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">
+      <span class="badge" [class.bg-success]="c.active" [class.bg-secondary]="!c.active">
+        {{ c.active ? 'Active' : 'Inactive' }}
+      </span>
+    </dd>
+  </dl>
+  <a class="btn btn-outline-secondary me-2" [routerLink]="['/courses', c.courseId, 'edit']">Edit</a>
+  <a class="btn btn-outline-secondary" routerLink="/courses">Back to list</a>
+}

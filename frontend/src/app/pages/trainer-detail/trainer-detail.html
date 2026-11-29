@@ -1,0 +1,23 @@
+<h2>Trainer details</h2>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (trainer(); as t) {
+  <dl class="row col-md-8">
+    <dt class="col-sm-3">Code</dt><dd class="col-sm-9">{{ t.trainerCode }}</dd>
+    <dt class="col-sm-3">Name</dt><dd class="col-sm-9">{{ t.fullName }}</dd>
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">{{ t.email }}</dd>
+    <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">{{ t.phone }}</dd>
+    <dt class="col-sm-3">Expertise</dt><dd class="col-sm-9">{{ t.expertise }}</dd>
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">
+      <span class="badge" [class.bg-success]="t.active" [class.bg-secondary]="!t.active">
+        {{ t.active ? 'Active' : 'Inactive' }}
+      </span>
+    </dd>
+  </dl>
+  <a class="btn btn-outline-secondary me-2" [routerLink]="['/trainers', t.trainerId, 'edit']">Edit</a>
+  <a class="btn btn-outline-secondary" routerLink="/trainers">Back to list</a>
+}

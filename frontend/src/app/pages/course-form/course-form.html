@@ -1,0 +1,52 @@
+<h2>{{ id ? 'Edit course' : 'Add course' }}</h2>
+
+@if (serverError()) {
+  <div class="alert alert-danger">{{ serverError() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate class="col-md-8">
+  <div class="mb-3">
+    <label class="form-label">Course code</label>
+    <input class="form-control" formControlName="courseCode" [class.is-invalid]="invalid('courseCode')">
+    @if (invalid('courseCode')) { <div class="invalid-feedback">{{ message('courseCode') }}</div> }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input class="form-control" formControlName="title" [class.is-invalid]="invalid('title')">
+    @if (invalid('title')) { <div class="invalid-feedback">{{ message('title') }}</div> }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Category</label>
+    <input class="form-control" formControlName="category" [class.is-invalid]="invalid('category')">
+    @if (invalid('category')) { <div class="invalid-feedback">{{ message('category') }}</div> }
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Duration (hours)</label>
+      <input type="number" class="form-control" formControlName="durationHours" [class.is-invalid]="invalid('durationHours')">
+      @if (invalid('durationHours')) { <div class="invalid-feedback">{{ message('durationHours') }}</div> }
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Fee</label>
+      <input type="number" class="form-control" formControlName="fee" [class.is-invalid]="invalid('fee')">
+      @if (invalid('fee')) { <div class="invalid-feedback">{{ message('fee') }}</div> }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea rows="3" class="form-control" formControlName="description" [class.is-invalid]="invalid('description')"></textarea>
+    @if (invalid('description')) { <div class="invalid-feedback">{{ message('description') }}</div> }
+  </div>
+
+  <div class="form-check mb-3">
+    <input type="checkbox" class="form-check-input" id="active" formControlName="active">
+    <label class="form-check-label" for="active">Active</label>
+  </div>
+
+  <button type="submit" class="btn btn-primary me-2">Save</button>
+  <a class="btn btn-outline-secondary" routerLink="/courses">Cancel</a>
+</form>

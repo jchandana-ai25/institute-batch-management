@@ -1,0 +1,55 @@
+<h2>{{ id ? 'Edit student' : 'Add student' }}</h2>
+
+@if (serverError()) {
+  <div class="alert alert-danger">{{ serverError() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate class="col-md-8">
+  <div class="mb-3">
+    <label class="form-label">Student code</label>
+    <input class="form-control" formControlName="studentCode" [class.is-invalid]="invalid('studentCode')">
+    @if (invalid('studentCode')) { <div class="invalid-feedback">{{ message('studentCode') }}</div> }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Full name</label>
+    <input class="form-control" formControlName="fullName" [class.is-invalid]="invalid('fullName')">
+    @if (invalid('fullName')) { <div class="invalid-feedback">{{ message('fullName') }}</div> }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" formControlName="email" [class.is-invalid]="invalid('email')">
+    @if (invalid('email')) { <div class="invalid-feedback">{{ message('email') }}</div> }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Phone (10 digits, optional)</label>
+    <input class="form-control" formControlName="phone" [class.is-invalid]="invalid('phone')">
+    @if (invalid('phone')) { <div class="invalid-feedback">{{ message('phone') }}</div> }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Qualification</label>
+    <input class="form-control" formControlName="qualification" [class.is-invalid]="invalid('qualification')">
+    @if (invalid('qualification')) { <div class="invalid-feedback">{{ message('qualification') }}</div> }
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Registration date</label>
+      <input type="date" class="form-control" formControlName="registrationDate" [class.is-invalid]="invalid('registrationDate')">
+      @if (invalid('registrationDate')) { <div class="invalid-feedback">{{ message('registrationDate') }}</div> }
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Status</label>
+      <select class="form-select" formControlName="status">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary me-2">Save</button>
+  <a class="btn btn-outline-secondary" routerLink="/students">Cancel</a>
+</form>

@@ -1,0 +1,45 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Courses</h2>
+  <a class="btn btn-primary" routerLink="/courses/new">Add course</a>
+</div>
+
+<div class="input-group mb-3">
+  <input class="form-control" placeholder="Search by title" [(ngModel)]="query" (keyup.enter)="load()">
+  <button class="btn btn-outline-secondary" (click)="load()">Search</button>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+@if (loading()) {
+  <p>Loading...</p>
+}
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr><th>Code</th><th>Title</th><th>Category</th><th>Hours</th><th>Fee</th><th>Status</th><th></th></tr>
+  </thead>
+  <tbody>
+    @for (c of courses(); track c.courseId) {
+      <tr>
+        <td>{{ c.courseCode }}</td>
+        <td>{{ c.title }}</td>
+        <td>{{ c.category }}</td>
+        <td>{{ c.durationHours }}</td>
+        <td>{{ c.fee }}</td>
+        <td>
+          <span class="badge" [class.bg-success]="c.active" [class.bg-secondary]="!c.active">
+            {{ c.active ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/courses', c.courseId]">Details</a>
+          <a class="btn btn-sm btn-outline-secondary me-1" [routerLink]="['/courses', c.courseId, 'edit']">Edit</a>
+          <button class="btn btn-sm btn-outline-danger" (click)="remove(c)">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="7" class="text-center text-muted">No courses found</td></tr>
+    }
+  </tbody>
+</table>
