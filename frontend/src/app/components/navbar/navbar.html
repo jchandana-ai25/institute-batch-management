@@ -1,0 +1,8 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+  <a class="navbar-brand" routerLink="/dashboard">Institute Portal</a>
+  <div class="navbar-nav">
+    @for (l of links; track l.path) {
+      <a class="nav-link" [routerLink]="l.path" routerLinkActive="active">{{ l.label }}</a>
+    }
+  </div>
+</nav>

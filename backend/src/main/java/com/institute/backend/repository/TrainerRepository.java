@@ -8,4 +8,5 @@ public interface TrainerRepository extends JpaRepository<Trainer, Integer> {
     boolean existsByTrainerCode(String trainerCode);
     boolean existsByEmail(String email);
     List<Trainer> findByFullNameContainingIgnoreCase(String name);
+    long countByActiveTrue();
 }

@@ -7,4 +7,5 @@ import java.util.List;
 public interface CourseRepository extends JpaRepository<Course, Integer> {
     boolean existsByCourseCode(String courseCode);
     List<Course> findByTitleContainingIgnoreCase(String title);
+    long countByActiveTrue();
 }

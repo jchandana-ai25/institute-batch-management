@@ -1,0 +1,78 @@
+<h2 class="mb-3">Institute dashboard</h2>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (data(); as d) {
+  @if (d.delayedBatches > 0) {
+    <div class="alert alert-warning">
+      {{ d.delayedBatches }} batch(es) are still Scheduled although their start date has passed.
+      <a routerLink="/batches" class="alert-link">Review batches</a>
+    </div>
+  }
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="card text-center h-100"><div class="card-body">
+        <div class="fs-1">{{ d.activeCourses }}</div><div class="text-muted">Active courses</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center h-100"><div class="card-body">
+        <div class="fs-1">{{ d.runningBatches }}</div><div class="text-muted">Running batches</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center h-100"><div class="card-body">
+        <div class="fs-1">{{ d.scheduledBatches }}</div><div class="text-muted">Scheduled batches</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center h-100"><div class="card-body">
+        <div class="fs-1">{{ d.enrolledStudents }}</div><div class="text-muted">Enrolled students</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center h-100"><div class="card-body">
+        <div class="fs-1">{{ d.waitlisted }}</div><div class="text-muted">Waitlisted</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center h-100"><div class="card-body">
+        <div class="fs-1">{{ d.activeTrainers }}</div><div class="text-muted">Active trainers</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center h-100"><div class="card-body">
+        <div class="fs-1">{{ d.activeStudents }}</div><div class="text-muted">Active students</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card text-center h-100" [class.border-warning]="d.delayedBatches > 0"><div class="card-body">
+        <div class="fs-1">{{ d.delayedBatches }}</div><div class="text-muted">Delayed batches</div>
+      </div></div>
+    </div>
+  </div>
+
+  <h4>Upcoming batches</h4>
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr><th>Code</th><th>Course</th><th>Trainer</th><th>Starts</th><th>Capacity</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (b of d.upcomingBatches; track b.batchId) {
+        <tr>
+          <td>{{ b.batchCode }}</td>
+          <td>{{ b.course.title }}</td>
+          <td>{{ b.trainer.fullName }}</td>
+          <td>{{ b.startDate }}</td>
+          <td>{{ b.capacity }}</td>
+          <td class="text-end"><a class="btn btn-sm btn-outline-primary" [routerLink]="['/batches', b.batchId]">Details</a></td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6" class="text-center text-muted">No upcoming batches</td></tr>
+      }
+    </tbody>
+  </table>
+}

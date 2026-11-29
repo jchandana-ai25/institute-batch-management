@@ -13,6 +13,7 @@ import { BatchForm } from './pages/batch-form/batch-form';
 import { BatchDetail } from './pages/batch-detail/batch-detail';
 import { EnrolmentList } from './pages/enrolment-list/enrolment-list';
 import { EnrolmentForm } from './pages/enrolment-form/enrolment-form';
+import { Dashboard } from './pages/dashboard/dashboard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'courses', pathMatch: 'full' },
@@ -40,4 +41,8 @@ export const routes: Routes = [
   { path: 'enrolments', component: EnrolmentList },
   { path: 'enrolments/new', component: EnrolmentForm },
   { path: 'enrolments/:id/edit', component: EnrolmentForm },
+
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: 'dashboard', component: Dashboard },
+  
 ];

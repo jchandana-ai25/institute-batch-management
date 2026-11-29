@@ -12,4 +12,5 @@ public interface EnrolmentRepository extends JpaRepository<Enrolment, Integer> {
     List<Enrolment> findByBatchBatchId(Integer batchId);
     boolean existsByBatchBatchId(Integer batchId);
     boolean existsByStudentStudentId(Integer studentId);
+    long countByStatus(String status);
 }

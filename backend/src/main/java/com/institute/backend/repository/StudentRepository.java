@@ -8,4 +8,5 @@ public interface StudentRepository extends JpaRepository<Student, Integer> {
     boolean existsByStudentCode(String studentCode);
     boolean existsByEmail(String email);
     List<Student> findByFullNameContainingIgnoreCase(String name);
+    long countByStatus(String status);
 }
