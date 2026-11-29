@@ -1,0 +1,58 @@
+<h2>Batch details</h2>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (batch(); as b) {
+  <dl class="row col-md-8">
+    <dt class="col-sm-3">Code</dt><dd class="col-sm-9">{{ b.batchCode }}</dd>
+    <dt class="col-sm-3">Course</dt><dd class="col-sm-9">{{ b.course.courseCode }} - {{ b.course.title }}</dd>
+    <dt class="col-sm-3">Trainer</dt><dd class="col-sm-9">{{ b.trainer.fullName }}</dd>
+    <dt class="col-sm-3">Dates</dt><dd class="col-sm-9">{{ b.startDate }} to {{ b.endDate }}</dd>
+    <dt class="col-sm-3">Mode</dt><dd class="col-sm-9">{{ b.mode }}</dd>
+    <dt class="col-sm-3">Status</dt><dd class="col-sm-9">{{ b.status }}</dd>
+  </dl>
+}
+
+@if (summary(); as s) {
+  <div class="card mb-4 col-md-8">
+    <div class="card-body">
+      <h5 class="card-title">Capacity</h5>
+      <p class="mb-2">
+        Enrolled <strong>{{ s.enrolled }}</strong> of <strong>{{ s.capacity }}</strong>
+        &middot; Seats available <strong>{{ s.seatsAvailable }}</strong>
+        &middot; Waitlisted <strong>{{ s.waitlisted }}</strong>
+      </p>
+      <div class="progress">
+        <div class="progress-bar" [class.bg-danger]="s.seatsAvailable === 0"
+             [style.width.%]="s.capacity ? (s.enrolled / s.capacity) * 100 : 0"></div>
+      </div>
+    </div>
+  </div>
+}
+
+<h4>Roster</h4>
+<table class="table table-striped">
+  <thead>
+    <tr><th>Student</th><th>Email</th><th>Enrolled on</th><th>Status</th><th>Attendance %</th></tr>
+  </thead>
+  <tbody>
+    @for (e of roster(); track e.enrolmentId) {
+      <tr>
+        <td>{{ e.student.fullName }}</td>
+        <td>{{ e.student.email }}</td>
+        <td>{{ e.enrolmentDate }}</td>
+        <td>{{ e.status }}</td>
+        <td>{{ e.attendancePercentage }}</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="5" class="text-center text-muted">No enrolments yet</td></tr>
+    }
+  </tbody>
+</table>
+
+@if (batch(); as b) {
+  <a class="btn btn-outline-secondary me-2" [routerLink]="['/batches', b.batchId, 'edit']">Edit</a>
+}
+<a class="btn btn-outline-secondary" routerLink="/batches">Back to list</a>

@@ -1,0 +1,80 @@
+<h2>{{ id ? 'Edit batch' : 'Schedule batch' }}</h2>
+
+@if (serverError()) {
+  <div class="alert alert-danger">{{ serverError() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate class="col-md-8">
+  <div class="mb-3">
+    <label class="form-label">Batch code</label>
+    <input class="form-control" formControlName="batchCode" [class.is-invalid]="invalid('batchCode')">
+    @if (invalid('batchCode')) { <div class="invalid-feedback">{{ message('batchCode') }}</div> }
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Course</label>
+      <select class="form-select" formControlName="courseId" [class.is-invalid]="invalid('courseId')">
+        <option [ngValue]="null" disabled>Select a course</option>
+        @for (c of courses(); track c.courseId) {
+          <option [ngValue]="c.courseId">{{ c.courseCode }} - {{ c.title }}{{ c.active ? '' : ' (inactive)' }}</option>
+        }
+      </select>
+      @if (invalid('courseId')) { <div class="invalid-feedback">{{ message('courseId') }}</div> }
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Trainer</label>
+      <select class="form-select" formControlName="trainerId" [class.is-invalid]="invalid('trainerId')">
+        <option [ngValue]="null" disabled>Select a trainer</option>
+        @for (t of trainers(); track t.trainerId) {
+          <option [ngValue]="t.trainerId">{{ t.trainerCode }} - {{ t.fullName }}{{ t.active ? '' : ' (inactive)' }}</option>
+        }
+      </select>
+      @if (invalid('trainerId')) { <div class="invalid-feedback">{{ message('trainerId') }}</div> }
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Start date</label>
+      <input type="date" class="form-control" formControlName="startDate" [class.is-invalid]="invalid('startDate')">
+      @if (invalid('startDate')) { <div class="invalid-feedback">{{ message('startDate') }}</div> }
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">End date</label>
+      <input type="date" class="form-control" formControlName="endDate" [class.is-invalid]="invalid('endDate')">
+      @if (invalid('endDate')) { <div class="invalid-feedback">{{ message('endDate') }}</div> }
+    </div>
+  </div>
+  @if (form.errors?.['dateRange'] && form.touched) {
+    <div class="text-danger mb-3">End date cannot be before start date</div>
+  }
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Mode</label>
+      <select class="form-select" formControlName="mode">
+        <option value="Classroom">Classroom</option>
+        <option value="Online">Online</option>
+        <option value="Hybrid">Hybrid</option>
+      </select>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Capacity</label>
+      <input type="number" class="form-control" formControlName="capacity" [class.is-invalid]="invalid('capacity')">
+      @if (invalid('capacity')) { <div class="invalid-feedback">{{ message('capacity') }}</div> }
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Status</label>
+      <select class="form-select" formControlName="status">
+        <option value="Scheduled">Scheduled</option>
+        <option value="Running">Running</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary me-2">Save</button>
+  <a class="btn btn-outline-secondary" routerLink="/batches">Cancel</a>
+</form>

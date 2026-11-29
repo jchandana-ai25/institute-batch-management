@@ -8,6 +8,9 @@ import { TrainerDetail } from './pages/trainer-detail/trainer-detail';
 import { StudentList } from './pages/student-list/student-list';
 import { StudentForm } from './pages/student-form/student-form';
 import { StudentDetail } from './pages/student-detail/student-detail';
+import { BatchList } from './pages/batch-list/batch-list';
+import { BatchForm } from './pages/batch-form/batch-form';
+import { BatchDetail } from './pages/batch-detail/batch-detail';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'courses', pathMatch: 'full' },
@@ -26,4 +29,9 @@ export const routes: Routes = [
   { path: 'students/new', component: StudentForm },
   { path: 'students/:id', component: StudentDetail },
   { path: 'students/:id/edit', component: StudentForm },
+
+  { path: 'batches', component: BatchList },
+  { path: 'batches/new', component: BatchForm },
+  { path: 'batches/:id', component: BatchDetail },
+  { path: 'batches/:id/edit', component: BatchForm },
 ];

@@ -1,13 +1,13 @@
 package com.institute.backend.controller;
 
 import com.institute.backend.entity.Batch;
+import com.institute.backend.entity.Enrolment;
 import com.institute.backend.service.BatchService;
+import com.institute.backend.service.EnrolmentService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-import com.institute.backend.entity.Enrolment;
-import com.institute.backend.service.EnrolmentService;
 import java.util.Map;
 
 @RestController
@@ -21,6 +21,16 @@ public class BatchController {
     public BatchController(BatchService service, EnrolmentService enrolmentService) {
         this.service = service;
         this.enrolmentService = enrolmentService;
+    }
+
+    @GetMapping
+    public List<Batch> getAll(@RequestParam(required = false) String q) {
+        return service.getAll(q);
+    }
+
+    @GetMapping("/{id}")
+    public Batch getById(@PathVariable Integer id) {
+        return service.getById(id);
     }
 
     @GetMapping("/{id}/roster")
