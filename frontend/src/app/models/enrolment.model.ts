@@ -10,3 +10,12 @@ export interface Enrolment {
   attendancePercentage: number;
   remarks: string | null;
 }
+
+export interface EnrolmentRequest {
+  student: { studentId: number };
+  batch: { batchId: number };
+  enrolmentDate: string;
+  status: string;
+  attendancePercentage: number;
+  remarks: string | null;
+}

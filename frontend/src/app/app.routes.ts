@@ -11,6 +11,8 @@ import { StudentDetail } from './pages/student-detail/student-detail';
 import { BatchList } from './pages/batch-list/batch-list';
 import { BatchForm } from './pages/batch-form/batch-form';
 import { BatchDetail } from './pages/batch-detail/batch-detail';
+import { EnrolmentList } from './pages/enrolment-list/enrolment-list';
+import { EnrolmentForm } from './pages/enrolment-form/enrolment-form';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'courses', pathMatch: 'full' },
@@ -34,4 +36,8 @@ export const routes: Routes = [
   { path: 'batches/new', component: BatchForm },
   { path: 'batches/:id', component: BatchDetail },
   { path: 'batches/:id/edit', component: BatchForm },
+
+  { path: 'enrolments', component: EnrolmentList },
+  { path: 'enrolments/new', component: EnrolmentForm },
+  { path: 'enrolments/:id/edit', component: EnrolmentForm },
 ];

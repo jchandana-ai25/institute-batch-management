@@ -1,0 +1,63 @@
+<h2>{{ id ? 'Edit enrolment' : 'Enrol student' }}</h2>
+
+@if (serverError()) {
+  <div class="alert alert-danger">{{ serverError() }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate class="col-md-8">
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Student</label>
+      <select class="form-select" formControlName="studentId" [class.is-invalid]="invalid('studentId')">
+        <option [ngValue]="null" disabled>Select a student</option>
+        @for (s of students(); track s.studentId) {
+          <option [ngValue]="s.studentId">{{ s.studentCode }} - {{ s.fullName }}{{ s.status === 'Active' ? '' : ' (inactive)' }}</option>
+        }
+      </select>
+      @if (invalid('studentId')) { <div class="invalid-feedback">{{ message('studentId') }}</div> }
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Batch</label>
+      <select class="form-select" formControlName="batchId" [class.is-invalid]="invalid('batchId')">
+        <option [ngValue]="null" disabled>Select a batch</option>
+        @for (b of batches(); track b.batchId) {
+          <option [ngValue]="b.batchId">{{ b.batchCode }} - {{ b.course.title }} (capacity {{ b.capacity }}, {{ b.status }})</option>
+        }
+      </select>
+      @if (invalid('batchId')) { <div class="invalid-feedback">{{ message('batchId') }}</div> }
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Enrolment date</label>
+      <input type="date" class="form-control" formControlName="enrolmentDate" [class.is-invalid]="invalid('enrolmentDate')">
+      @if (invalid('enrolmentDate')) { <div class="invalid-feedback">{{ message('enrolmentDate') }}</div> }
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Status</label>
+      <select class="form-select" formControlName="status">
+        <option value="Enrolled">Enrolled</option>
+        <option value="Waitlisted">Waitlisted</option>
+        @if (id) {
+          <option value="Completed">Completed</option>
+          <option value="Withdrawn">Withdrawn</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Attendance %</label>
+      <input type="number" class="form-control" formControlName="attendancePercentage" [class.is-invalid]="invalid('attendancePercentage')">
+      @if (invalid('attendancePercentage')) { <div class="invalid-feedback">{{ message('attendancePercentage') }}</div> }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Remarks</label>
+    <textarea rows="2" class="form-control" formControlName="remarks" [class.is-invalid]="invalid('remarks')"></textarea>
+    @if (invalid('remarks')) { <div class="invalid-feedback">{{ message('remarks') }}</div> }
+  </div>
+
+  <button type="submit" class="btn btn-primary me-2">Save</button>
+  <a class="btn btn-outline-secondary" routerLink="/enrolments">Cancel</a>
+</form>
