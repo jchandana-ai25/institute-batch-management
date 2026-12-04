@@ -12,7 +12,7 @@ Full-stack application for managing courses, trainers, students, batches and enr
 |---|---|
 | Name | J Chandana |
 | Register number | 1BM25AI067 |
-| Batch / group | Devati Purvika - 1BM25AI046|
+| Batch / group | Devathi Purvika - 1BM25AI046|
 |                | Hemamalini K - 1BM25AI064|
 |               | Geetha B U - 1BM25AI053 |
 
