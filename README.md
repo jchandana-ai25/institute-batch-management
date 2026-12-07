@@ -10,11 +10,9 @@ Full-stack application for managing courses, trainers, students, batches and enr
 
 | Field | Value |
 |---|---|
-| Name | J Chandana |
-| Register number | 1BM25AI067 |
-| Batch / group | Devathi Purvika - 1BM25AI046|
-|                | Hemamalini K - 1BM25AI064|
-|               | Geetha B U - 1BM25AI053 |
+| Name | J Chandana, Devathi Purvika, Hemamalini K, Geetha B U |
+| Register number | 1BM25AI067, 1BM25AI046, 1BM25AI064, 1BM25AI053 |
+| Batch / group | 41|
 
 ## Features
 
