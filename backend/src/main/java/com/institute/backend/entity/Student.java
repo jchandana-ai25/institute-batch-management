@@ -35,6 +35,7 @@ public class Student {
     private LocalDate registrationDate;
 
     @NotBlank(message = "Status is required")
+    @Pattern(regexp = "Active|Inactive", message = "Status must be Active or Inactive")
     private String status = "Active";
 
     public Integer getStudentId() { return studentId; }
