@@ -19,6 +19,23 @@ export class BatchDetail implements OnInit {
   roster = signal<any[]>([]);
   error = signal('');
 
+    downloadRoster() {
+    // Quote every value; escape a leading = + - @ so Excel doesn't run it as a formula.
+    const cell = (v: unknown) =>
+      `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    const rows = [
+      ['Student', 'Email', 'Enrolled on', 'Status', 'Attendance %'],
+      ...this.roster().map(e => [e.student.fullName, e.student.email, e.enrolmentDate,
+                                 e.status, e.attendancePercentage]),
+    ];
+    const csv = rows.map(r => r.map(cell).join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${this.batch()!.batchCode}-roster.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
   ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     const fail = (e: HttpErrorResponse) => this.error.set(errorMessage(e));
