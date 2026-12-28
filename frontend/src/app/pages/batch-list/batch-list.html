@@ -15,6 +15,10 @@
   <p>Loading...</p>
 }
 
+<input #box type="search" class="form-control mb-3"
+       placeholder="Search by batch code or course"
+       (input)="search.set(box.value)">
+
 <div class="table-responsive">
   <table class="table table-striped align-middle">
     <thead>
@@ -24,7 +28,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (b of batches(); track b.batchId) {
+      @for (b of filtered(); track b.batchId) {
         <tr>
           <td>{{ b.batchCode }}</td>
           <td>{{ b.course.title }}</td>

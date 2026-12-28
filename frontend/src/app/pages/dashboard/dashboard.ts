@@ -9,6 +9,7 @@ import { errorMessage } from '../../error.util';
   selector: 'app-dashboard',
   imports: [RouterLink],
   templateUrl: './dashboard.html',
+  styleUrl: './dashboard.css',
 })
 export class Dashboard implements OnInit {
   private service = inject(DashboardService);

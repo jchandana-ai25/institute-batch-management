@@ -5,14 +5,25 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Batch } from '../../models/batch.model';
 import { BatchService } from '../../services/batch.service';
 import { errorMessage } from '../../error.util';
+import { computed } from '@angular/core';
 
 @Component({
   selector: 'app-batch-list',
   imports: [RouterLink, FormsModule],
   templateUrl: './batch-list.html',
+  styleUrl: './batch-list.css',
 })
 export class BatchList implements OnInit {
   private service = inject(BatchService);
+  search = signal('');
+
+  filtered = computed(() => {
+  const text = this.search().trim().toLowerCase();
+  return this.batches().filter(b =>
+    b.batchCode.toLowerCase().includes(text) ||
+    b.course.title.toLowerCase().includes(text)
+  );
+});
 
   batches = signal<Batch[]>([]);
   loading = signal(false);
