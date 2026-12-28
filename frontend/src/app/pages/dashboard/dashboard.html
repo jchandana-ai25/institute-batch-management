@@ -55,6 +55,22 @@
     </div>
   </div>
 
+  <h4>Charts</h4>
+
+  @let students = d.enrolledStudents + d.waitlisted || 1;
+  <div class="mb-1">Enrolments: <span class="text-success">Enrolled</span> vs <span class="text-warning">Waitlisted</span></div>
+  <div class="progress mb-3" style="height: 28px">
+    <div class="progress-bar bg-success" [style.width.%]="d.enrolledStudents * 100 / students">{{ d.enrolledStudents }}</div>
+    <div class="progress-bar bg-warning" [style.width.%]="d.waitlisted * 100 / students">{{ d.waitlisted }}</div>
+  </div>
+
+  @let batches = d.runningBatches + d.scheduledBatches || 1;
+  <div class="mb-1">Batches: <span class="text-primary">Running</span> vs <span class="text-secondary">Scheduled</span></div>
+  <div class="progress mb-4" style="height: 28px">
+    <div class="progress-bar bg-primary" [style.width.%]="d.runningBatches * 100 / batches">{{ d.runningBatches }}</div>
+    <div class="progress-bar bg-secondary" [style.width.%]="d.scheduledBatches * 100 / batches">{{ d.scheduledBatches }}</div>
+  </div>
+
   <h4>Upcoming batches</h4>
   <table class="table table-striped align-middle">
     <thead>

@@ -16,7 +16,6 @@ import { EnrolmentForm } from './pages/enrolment-form/enrolment-form';
 import { Dashboard } from './pages/dashboard/dashboard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'courses', pathMatch: 'full' },
 
   { path: 'courses', component: CourseList },
   { path: 'courses/new', component: CourseForm },
@@ -42,7 +41,8 @@ export const routes: Routes = [
   { path: 'enrolments/new', component: EnrolmentForm },
   { path: 'enrolments/:id/edit', component: EnrolmentForm },
 
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'dashboard', component: Dashboard },
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: '**', redirectTo: 'dashboard' },
   
 ];

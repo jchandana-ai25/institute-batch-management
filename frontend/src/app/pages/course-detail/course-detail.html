@@ -22,3 +22,9 @@
   <a class="btn btn-outline-secondary me-2" [routerLink]="['/courses', c.courseId, 'edit']">Edit</a>
   <a class="btn btn-outline-secondary" routerLink="/courses">Back to list</a>
 }
+@else if (!error()) {
+  <div class="spinner-border text-primary" role="status"></div>
+}
+@else if (!error()) {
+  <div class="spinner-border text-primary" role="status"></div>
+}
